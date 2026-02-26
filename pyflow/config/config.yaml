@@ -1,0 +1,72 @@
+# ============================================================
+# PyFlow ETL Configuration File
+# Controls the entire ETL pipeline behaviour
+# ============================================================
+
+# ---------- Source Files ----------
+sources:
+  taxi_csv:
+    type: csv
+    path: data/sample/yellow_tripdata.csv
+    encoding: auto
+    chunk_size: 100000
+
+  covid_json:
+    type: json
+    path: data/sample/covid_data.json
+
+  taxi_parquet:
+    type: parquet
+    path: data/sample/taxi_data.parquet
+
+  economic_excel:
+    type: excel
+    path: data/sample/economic_indicators.xlsx
+    sheets: all
+
+# ---------- Database Credentials ----------
+database:
+  type: postgresql
+  host: localhost
+  port: 5432
+  name: pyflow_db
+  user: postgres
+  password: your_password_here
+  pool_size: 5
+  batch_size: 1000
+
+# ---------- Transformations to Apply ----------
+transformations:
+  - drop_duplicates
+  - handle_missing_values
+  - remove_outliers
+  - parse_datetime
+  - validate_data
+
+# ---------- Output / Load Settings ----------
+output:
+  csv:
+    path: data/output/result.csv
+    compression: gzip
+  json:
+    path: data/output/result.json
+  parquet:
+    path: data/output/result.parquet
+    compression: snappy
+  excel:
+    path: data/output/result.xlsx
+
+# ---------- Logging ----------
+logging:
+  level: INFO
+  log_file: logs/pyflow.log
+  max_bytes: 10485760
+  backup_count: 5
+
+# ---------- File Watcher ----------
+watcher:
+  watch_directory: data/incoming
+  trigger_on: "*.csv"
+
+# ---------- Mode ----------
+mode: full
